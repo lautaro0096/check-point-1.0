@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ConstructTrack AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Special+Elite&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              hand: ['"Kalam"', 'cursive'],
+              marker: ['"Patrick Hand"', 'cursive'],
+              typewriter: ['"Special Elite"', 'monospace'],
+              digital: ['"Orbitron"', 'monospace'],
+            },
+            boxShadow: {
+              'paper': '2px 3px 10px rgba(0,0,0,0.2)',
+              'tape': '1px 1px 2px rgba(0,0,0,0.3)',
+              'depth': 'inset 0 0 40px rgba(0,0,0,0.1)',
+              'tab': '-2px 2px 5px rgba(0,0,0,0.2)',
+            },
+            colors: {
+              paper: '#fdf6e3',
+              ink: '#2c3e50',
+              pencil: '#7f8c8d',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Patrick Hand', cursive;
+      }
+
+      /* WOOD DESK BACKGROUND */
+      .wood-texture {
+        background-color: #5d4037;
+        background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png");
+        background-blend-mode: multiply;
+        box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+      }
+
+      /* LINED PAPER TEXTURE */
+      .lined-paper {
+        background-color: #fcf6e6; /* Warmer, aged paper */
+        background-image: 
+          linear-gradient(90deg, transparent 79px, #ef9a9a 79px, #ef9a9a 81px, transparent 81px),
+          linear-gradient(#d1d5db 1px, transparent 1px);
+        background-size: 100% 2rem;
+        box-shadow: inset 0 0 50px rgba(139, 69, 19, 0.1);
+      }
+
+      /* GRAPH PAPER TEXTURE */
+      .graph-paper {
+        background-color: #fff;
+        background-image: 
+          linear-gradient(#e5e7eb 1px, transparent 1px),
+          linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+
+      /* SPIRAL BINDING HOLES */
+      .spiral-hole {
+        width: 12px;
+        height: 12px;
+        background: #3e2723;
+        border-radius: 50%;
+        box-shadow: inset 1px 1px 2px rgba(0,0,0,0.8);
+      }
+
+      /* SPIRAL WIRE */
+      .spiral-wire {
+        width: 40px;
+        height: 14px;
+        background: linear-gradient(to bottom, #888, #ddd, #888);
+        border-radius: 2px;
+        transform: rotate(-5deg) translateX(-15px);
+        box-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        position: absolute;
+        z-index: 20;
+      }
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #a1887f;
+        border-radius: 5px;
+        border: 2px solid #5d4037;
+      }
+
+      /* INPUTS - Dotted Line Style */
+      .input-handwritten {
+        background: transparent;
+        border: none;
+        border-bottom: 2px dashed #94a3b8;
+        font-family: 'Special Elite', monospace;
+        color: #1e293b;
+        padding: 4px 8px;
+        transition: border-color 0.2s;
+      }
+      .input-handwritten:focus {
+        outline: none;
+        border-bottom: 2px solid #ea580c;
+        background-color: rgba(255, 247, 237, 0.5);
+      }
+
+      /* CUSTOM ANIMATIONS */
+      @keyframes folderOpen {
+        0% { transform: translateY(30px) scale(0.95) rotate(2deg); opacity: 0; filter: blur(4px); }
+        100% { transform: translateY(0) scale(1) rotate(-1deg); opacity: 1; filter: blur(0); }
+      }
+      .animate-folder-open {
+        animation: folderOpen 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cfd8dc;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #b0bec5;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react-dom": "https://esm.sh/react-dom@^19.2.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="wood-texture h-screen overflow-hidden antialiased">
+    <div id="root" class="h-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

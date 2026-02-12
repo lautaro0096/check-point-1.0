@@ -1,0 +1,8 @@
+{
+  "name": "Copy of 90% check-point V.2",
+  "description": "Seguimiento inteligente de asistencia en construcción con geovallado GPS y reportes por IA.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ]
+}
